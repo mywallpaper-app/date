@@ -1,0 +1,247 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.date-root,
+.date-root * {
+  box-sizing: border-box;
+}
+
+.date-root {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--align, center);
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--padding, 20px);
+  border-radius: var(--radius, 18px);
+  background: var(--background, transparent);
+  backdrop-filter: blur(var(--blur, 0px));
+  color: var(--primary, #fff);
+  font-family: var(--font-family, 'Segoe UI', system-ui, sans-serif);
+  font-weight: var(--font-weight, 500);
+  text-align: var(--text-align, center);
+  text-transform: var(--transform, uppercase);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.date-root [hidden] {
+  display: none !important;
+}
+
+.date-content {
+  display: flex;
+  width: max-content;
+  flex: none;
+  flex-direction: column;
+  align-items: var(--align, center);
+  transform: scale(var(--scale, 1));
+  transform-origin: var(--origin, center center);
+}
+
+/* ==========================================================================
+   1. EDITORIAL — Optical typographic date composition
+   ========================================================================== */
+
+.style-editorial {
+  font-size: var(--font-size, 44px);
+  line-height: 1.08;
+  letter-spacing: var(--letter-spacing, 3px);
+  padding-inline-start: var(--optical-indent, 0px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: var(--shadow, none);
+}
+
+.tok-primary {
+  color: var(--primary);
+}
+
+.tok-accent {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.tok-muted {
+  color: var(--primary-soft);
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   2. ROMAN NUMERALS — Sculptural architectural inscription
+   ========================================================================== */
+
+.style-roman {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--font-size, 44px) * 0.42);
+  font-size: var(--font-size, 44px);
+  line-height: 1.04;
+  white-space: nowrap;
+}
+
+.roman-rule {
+  width: calc(var(--font-size, 44px) * 0.72);
+  height: max(1px, calc(var(--font-size, 44px) * 0.032));
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  opacity: 0.78;
+}
+
+.roman-rule:last-child {
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.roman-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--font-size, 44px) * 0.24);
+  letter-spacing: clamp(2px, calc(var(--letter-spacing, 3px) + 2px), 32px);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--shadow, none);
+}
+
+.roman-num {
+  color: var(--primary);
+}
+
+.roman-year {
+  color: var(--primary-soft);
+}
+
+.roman-dot {
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 12px var(--accent-halo);
+}
+
+/* ==========================================================================
+   3. CALENDAR SHEET — Minimalist architectural leaf card
+   ========================================================================== */
+
+.style-sheet {
+  --leaf: var(--font-size, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: calc(var(--leaf) * 3.15);
+  border-radius: calc(var(--leaf) * 0.34);
+  overflow: hidden;
+  border: 1px solid var(--primary-faint);
+  border-top: max(2px, calc(var(--leaf) * 0.06)) solid var(--accent);
+  background: linear-gradient(180deg, rgba(22, 27, 38, 0.72) 0%, rgba(12, 16, 24, 0.82) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--card-shadow, 0 14px 36px rgba(0, 0, 0, 0.42)), inset 0 1px 0 var(--primary-faint);
+}
+
+.sheet-month {
+  width: 100%;
+  padding: calc(var(--leaf) * 0.26) calc(var(--leaf) * 0.5);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--primary-faint);
+  font-size: max(10px, calc(var(--leaf) * 0.28));
+  font-weight: 700;
+  letter-spacing: clamp(2px, calc(var(--letter-spacing, 3px) * 0.8), 14px);
+  text-indent: clamp(2px, calc(var(--letter-spacing, 3px) * 0.8), 14px);
+  color: var(--accent);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sheet-day {
+  padding: calc(var(--leaf) * 0.32) calc(var(--leaf) * 0.55) calc(var(--leaf) * 0.22);
+  font-size: calc(var(--leaf) * 1.92);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  text-shadow: var(--shadow, none);
+}
+
+.sheet-rule {
+  width: 56%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-faint), transparent);
+}
+
+.sheet-year {
+  padding: calc(var(--leaf) * 0.2) calc(var(--leaf) * 0.4) calc(var(--leaf) * 0.28);
+  font-size: max(10px, calc(var(--leaf) * 0.26));
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-soft);
+}
+
+/* ==========================================================================
+   4. PROGRESS TIMELINE — Date + razor-thin year or month progress bar
+   ========================================================================== */
+
+.style-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--align, center);
+  gap: calc(var(--font-size, 44px) * 0.28);
+  min-width: calc(var(--font-size, 44px) * 6.5);
+}
+
+.timeline-headline {
+  font-size: var(--font-size, 44px);
+  line-height: 1.06;
+  letter-spacing: var(--letter-spacing, 3px);
+  padding-inline-start: var(--optical-indent, 0px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: var(--shadow, none);
+}
+
+.timeline-track {
+  position: relative;
+  width: 100%;
+  height: max(3px, calc(var(--font-size, 44px) * 0.075));
+  border-radius: 999px;
+  background: var(--primary-faint);
+  overflow: visible;
+}
+
+.timeline-fill {
+  position: relative;
+  height: 100%;
+  min-width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+  box-shadow: 0 0 12px var(--accent-halo);
+}
+
+.timeline-tip {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: max(6px, calc(var(--font-size, 44px) * 0.16));
+  height: max(6px, calc(var(--font-size, 44px) * 0.16));
+  transform: translate(50%, -50%);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--accent), 0 0 4px var(--primary);
+}
+
+.timeline-caption {
+  font-size: max(11px, calc(var(--font-size, 44px) * 0.3));
+  font-weight: 500;
+  letter-spacing: clamp(1px, calc(var(--letter-spacing, 3px) * 0.45), 8px);
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-soft);
+  text-transform: none;
+  white-space: nowrap;
+  text-shadow: var(--shadow, none);
+}
