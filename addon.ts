@@ -9,8 +9,35 @@ const int = (label: string, min: number, max: number, fallback: number) =>
 
 export default defineAddon({
   id: 'rayandu924/date',
+  madeWithAi: true,
   systems: ['windows', 'linux'],
   places: ['layer', 'desktop', 'slot'],
+  surface: {
+    kind: 'vector',
+    items: [
+      {
+        content: { from: 'clockDate', format: 'editorialFormat' },
+        fontSize: 'fontSize',
+        color: 'primaryColor',
+        lineHeight: 1.06,
+      },
+    ],
+    padding: 'padding',
+    radius: 'cornerRadius',
+    background: 'backgroundColor',
+    alignment: 'alignment',
+    fontFamily: 'fontFamily',
+    fontWeight: 'fontWeight',
+    textTransform: 'textTransform',
+    letterSpacing: 'letterSpacing',
+    opacity: 'opacity',
+    shadowColor: 'shadowColor',
+    shadowStrength: 'shadowStrength',
+    locale: 'locale',
+    customNames: 'useCustomNames',
+    customMonths: 'customMonths',
+    gap: 8,
+  },
   settings: {
     display: section('display'),
     style: setting.list({
