@@ -199,6 +199,8 @@ export function timelineInfo(now: Date, settings: Settings): TimelineInfo {
   else if (lang.startsWith('es')) caption = `Día ${current} / ${total} · ${percent} %`
   else if (lang.startsWith('it')) caption = `Giorno ${current} / ${total} · ${percent} %`
   else if (lang.startsWith('pt')) caption = `Dia ${current} / ${total} · ${percent} %`
+  else if (lang.startsWith('ru')) caption = `День ${current} / ${total} · ${percent} %`
+  else if (lang.startsWith('zh')) caption = `第 ${current} / ${total} 天 · ${percent}%`
   else if (lang.startsWith('ja')) caption = `${current} / ${total}日 · ${percent}%`
   else if (lang.startsWith('ko')) caption = `${current} / ${total}일 · ${percent}%`
   else caption = `Day ${current} / ${total} · ${percent}%`
